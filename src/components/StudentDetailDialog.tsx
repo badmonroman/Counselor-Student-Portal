@@ -8,7 +8,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Upload, FileText, Trash2, User, FileIcon, StickyNote } from "lucide-react";
+import { Upload, FileText, Trash2, User, FileIcon, StickyNote, Sparkles } from "lucide-react";
+import { AIAgentPanel } from "./AIAgentPanel";
 
 interface Student {
   id: string;
@@ -195,6 +196,10 @@ const StudentDetailDialog = ({ student, open, onOpenChange, onUpdate }: StudentD
               <StickyNote className="h-4 w-4" />
               Notes
             </TabsTrigger>
+            <TabsTrigger value="ai-agent" className="w-full justify-start gap-2">
+              <Sparkles className="h-4 w-4" />
+              AI Agent
+            </TabsTrigger>
           </TabsList>
 
           <div className="flex-1 overflow-y-auto pr-2">
@@ -367,6 +372,28 @@ const StudentDetailDialog = ({ student, open, onOpenChange, onUpdate }: StudentD
                       </Button>
                     </div>
                   </form>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="ai-agent" className="mt-0">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Sparkles className="h-5 w-5" />
+                    AI Counseling Assistant
+                  </CardTitle>
+                  <DialogDescription>
+                    Analyze student profile, generate insights, and get recommendations
+                  </DialogDescription>
+                </CardHeader>
+                <CardContent>
+                  <AIAgentPanel 
+                    studentId={student.id}
+                    onTasksGenerated={(tasks) => {
+                      toast.success(`Generated ${tasks.length} task suggestions`);
+                    }}
+                  />
                 </CardContent>
               </Card>
             </TabsContent>
