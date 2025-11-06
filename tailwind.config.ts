@@ -63,6 +63,9 @@ export default {
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
       },
+      backgroundImage: {
+        'gradient-vibrant': 'linear-gradient(135deg, hsl(350 100% 88%) 0%, hsl(267 84% 81%) 50%, hsl(201 100% 82%) 100%)',
+      },
       keyframes: {
         "accordion-down": {
           from: {
