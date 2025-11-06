@@ -6,8 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
-import { Upload, FileText, Trash2 } from "lucide-react";
+import { Upload, FileText, Trash2, User, FileIcon, StickyNote } from "lucide-react";
 
 interface Student {
   id: string;
@@ -172,7 +173,7 @@ const StudentDetailDialog = ({ student, open, onOpenChange, onUpdate }: StudentD
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[90vh] overflow-y-auto">
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle>
             {formData.first_name} {formData.last_name}
@@ -180,155 +181,197 @@ const StudentDetailDialog = ({ student, open, onOpenChange, onUpdate }: StudentD
           <DialogDescription>View and edit student details</DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleUpdate} className="space-y-6">
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="edit_first_name">First Name</Label>
-              <Input
-                id="edit_first_name"
-                value={formData.first_name}
-                onChange={(e) => setFormData({ ...formData, first_name: e.target.value })}
-                required
-                disabled={loading}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="edit_last_name">Last Name</Label>
-              <Input
-                id="edit_last_name"
-                value={formData.last_name}
-                onChange={(e) => setFormData({ ...formData, last_name: e.target.value })}
-                required
-                disabled={loading}
-              />
-            </div>
-          </div>
+        <Tabs defaultValue="info" className="flex-1 flex gap-4 overflow-hidden">
+          <TabsList className="flex flex-col h-fit w-40 bg-muted/50">
+            <TabsTrigger value="info" className="w-full justify-start gap-2">
+              <User className="h-4 w-4" />
+              Information
+            </TabsTrigger>
+            <TabsTrigger value="documents" className="w-full justify-start gap-2">
+              <FileIcon className="h-4 w-4" />
+              Documents
+            </TabsTrigger>
+            <TabsTrigger value="notes" className="w-full justify-start gap-2">
+              <StickyNote className="h-4 w-4" />
+              Notes
+            </TabsTrigger>
+          </TabsList>
 
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="edit_grade">Grade</Label>
-              <Input
-                id="edit_grade"
-                value={formData.grade || ""}
-                onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
-                disabled={loading}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="edit_student_id">Student ID</Label>
-              <Input
-                id="edit_student_id"
-                value={formData.student_id || ""}
-                onChange={(e) => setFormData({ ...formData, student_id: e.target.value })}
-                disabled={loading}
-              />
-            </div>
-          </div>
+          <div className="flex-1 overflow-y-auto pr-2">
+            <TabsContent value="info" className="mt-0">
+              <form onSubmit={handleUpdate} className="space-y-6">
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="edit_first_name">First Name</Label>
+                    <Input
+                      id="edit_first_name"
+                      value={formData.first_name}
+                      onChange={(e) => setFormData({ ...formData, first_name: e.target.value })}
+                      required
+                      disabled={loading}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="edit_last_name">Last Name</Label>
+                    <Input
+                      id="edit_last_name"
+                      value={formData.last_name}
+                      onChange={(e) => setFormData({ ...formData, last_name: e.target.value })}
+                      required
+                      disabled={loading}
+                    />
+                  </div>
+                </div>
 
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="edit_email">Email</Label>
-              <Input
-                id="edit_email"
-                type="email"
-                value={formData.email || ""}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                disabled={loading}
-              />
-            </div>
-            <div className="space-y-2">
-              <Label htmlFor="edit_phone">Phone</Label>
-              <Input
-                id="edit_phone"
-                type="tel"
-                value={formData.phone || ""}
-                onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                disabled={loading}
-              />
-            </div>
-          </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="edit_grade">Grade</Label>
+                    <Input
+                      id="edit_grade"
+                      value={formData.grade || ""}
+                      onChange={(e) => setFormData({ ...formData, grade: e.target.value })}
+                      disabled={loading}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="edit_student_id">Student ID</Label>
+                    <Input
+                      id="edit_student_id"
+                      value={formData.student_id || ""}
+                      onChange={(e) => setFormData({ ...formData, student_id: e.target.value })}
+                      disabled={loading}
+                    />
+                  </div>
+                </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="edit_notes">Notes</Label>
-            <Textarea
-              id="edit_notes"
-              value={formData.notes || ""}
-              onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-              disabled={loading}
-              rows={4}
-            />
-          </div>
+                <div className="grid md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="edit_email">Email</Label>
+                    <Input
+                      id="edit_email"
+                      type="email"
+                      value={formData.email || ""}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      disabled={loading}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="edit_phone">Phone</Label>
+                    <Input
+                      id="edit_phone"
+                      type="tel"
+                      value={formData.phone || ""}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      disabled={loading}
+                    />
+                  </div>
+                </div>
 
-          <div className="flex gap-2 justify-end">
-            <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
-              Cancel
-            </Button>
-            <Button type="submit" disabled={loading}>
-              {loading ? "Saving..." : "Save Changes"}
-            </Button>
-          </div>
-        </form>
+                <div className="flex gap-2 justify-end">
+                  <Button type="button" variant="outline" onClick={() => onOpenChange(false)} disabled={loading}>
+                    Cancel
+                  </Button>
+                  <Button type="submit" disabled={loading}>
+                    {loading ? "Saving..." : "Save Changes"}
+                  </Button>
+                </div>
+              </form>
+            </TabsContent>
 
-        {/* Documents Section */}
-        <Card className="mt-6">
-          <CardHeader>
-            <CardTitle className="flex items-center justify-between">
-              <span className="flex items-center gap-2">
-                <FileText className="h-5 w-5" />
-                Documents
-              </span>
-              <Button
-                size="sm"
-                onClick={() => fileInputRef.current?.click()}
-                disabled={uploading}
-              >
-                <Upload className="h-4 w-4 mr-2" />
-                {uploading ? "Uploading..." : "Upload"}
-              </Button>
-            </CardTitle>
-            <input
-              ref={fileInputRef}
-              type="file"
-              className="hidden"
-              onChange={handleFileUpload}
-              disabled={uploading}
-            />
-          </CardHeader>
-          <CardContent>
-            {documents.length === 0 ? (
-              <div className="text-center py-4 text-muted-foreground">
-                No documents uploaded yet
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {documents.map((doc) => (
-                  <div
-                    key={doc.id}
-                    className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/50"
-                  >
-                    <button
-                      type="button"
-                      onClick={() => handleDownloadDocument(doc)}
-                      className="flex-1 text-left hover:underline"
-                    >
-                      <p className="font-medium">{doc.file_name}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {doc.file_size && `${(doc.file_size / 1024).toFixed(2)} KB`}
-                      </p>
-                    </button>
+            <TabsContent value="documents" className="mt-0">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center justify-between">
+                    <span className="flex items-center gap-2">
+                      <FileText className="h-5 w-5" />
+                      Documents
+                    </span>
                     <Button
                       size="sm"
-                      variant="outline"
-                      onClick={() => handleDeleteDocument(doc)}
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={uploading}
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Upload className="h-4 w-4 mr-2" />
+                      {uploading ? "Uploading..." : "Upload"}
                     </Button>
-                  </div>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
+                  </CardTitle>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    className="hidden"
+                    onChange={handleFileUpload}
+                    disabled={uploading}
+                  />
+                </CardHeader>
+                <CardContent>
+                  {documents.length === 0 ? (
+                    <div className="text-center py-8 text-muted-foreground">
+                      No documents uploaded yet
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {documents.map((doc) => (
+                        <div
+                          key={doc.id}
+                          className="flex items-center justify-between p-3 border rounded-lg hover:bg-muted/50"
+                        >
+                          <button
+                            type="button"
+                            onClick={() => handleDownloadDocument(doc)}
+                            className="flex-1 text-left hover:underline"
+                          >
+                            <p className="font-medium">{doc.file_name}</p>
+                            <p className="text-sm text-muted-foreground">
+                              {doc.file_size && `${(doc.file_size / 1024).toFixed(2)} KB`}
+                            </p>
+                          </button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleDeleteDocument(doc)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            <TabsContent value="notes" className="mt-0">
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <StickyNote className="h-5 w-5" />
+                    Notes
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <form onSubmit={handleUpdate} className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="edit_notes">Student Notes</Label>
+                      <Textarea
+                        id="edit_notes"
+                        value={formData.notes || ""}
+                        onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
+                        disabled={loading}
+                        rows={12}
+                        placeholder="Add notes about this student..."
+                      />
+                    </div>
+                    <div className="flex gap-2 justify-end">
+                      <Button type="submit" disabled={loading}>
+                        {loading ? "Saving..." : "Save Notes"}
+                      </Button>
+                    </div>
+                  </form>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </div>
+        </Tabs>
       </DialogContent>
     </Dialog>
   );
