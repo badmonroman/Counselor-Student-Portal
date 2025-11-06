@@ -4,11 +4,12 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
-import { GraduationCap, Users, Bell, LogOut, Plus } from "lucide-react";
+import { GraduationCap, Users, Bell, LogOut, Plus, Upload } from "lucide-react";
 import { User, Session } from "@supabase/supabase-js";
 import StudentsList from "@/components/StudentsList";
 import RemindersList from "@/components/RemindersList";
 import AddStudentDialog from "@/components/AddStudentDialog";
+import BulkUploadStudentsDialog from "@/components/BulkUploadStudentsDialog";
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -20,6 +21,7 @@ const Dashboard = () => {
     upcomingReminders: 0,
   });
   const [showAddStudent, setShowAddStudent] = useState(false);
+  const [showBulkUpload, setShowBulkUpload] = useState(false);
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
@@ -130,11 +132,15 @@ const Dashboard = () => {
           </Card>
         </div>
 
-        {/* Action Button */}
-        <div className="mb-6">
+        {/* Action Buttons */}
+        <div className="mb-6 flex gap-3">
           <Button onClick={() => setShowAddStudent(true)} size="lg">
             <Plus className="h-4 w-4 mr-2" />
             Add New Student
+          </Button>
+          <Button onClick={() => setShowBulkUpload(true)} size="lg" variant="outline">
+            <Upload className="h-4 w-4 mr-2" />
+            Bulk Upload CSV
           </Button>
         </div>
 
@@ -148,6 +154,13 @@ const Dashboard = () => {
       <AddStudentDialog
         open={showAddStudent}
         onOpenChange={setShowAddStudent}
+        userId={user?.id}
+        onSuccess={loadStats}
+      />
+      
+      <BulkUploadStudentsDialog
+        open={showBulkUpload}
+        onOpenChange={setShowBulkUpload}
         userId={user?.id}
         onSuccess={loadStats}
       />
