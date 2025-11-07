@@ -33,35 +33,46 @@ serve(async (req) => {
       throw new Error('Unauthorized');
     }
 
-    // Fetch student data
-    const { data: student, error: studentError } = await supabase
-      .from('students')
-      .select('*')
-      .eq('id', studentId)
-      .eq('counselor_id', user.id)
-      .single();
+    let student = null;
+    let documents = null;
+    let reminders = null;
 
-    if (studentError || !student) {
-      throw new Error('Student not found');
+    // Only fetch student data if studentId is provided
+    if (studentId) {
+      // Fetch student data
+      const { data: studentData, error: studentError } = await supabase
+        .from('students')
+        .select('*')
+        .eq('id', studentId)
+        .eq('counselor_id', user.id)
+        .single();
+
+      if (studentError || !studentData) {
+        throw new Error('Student not found');
+      }
+      student = studentData;
+
+      // Fetch documents
+      const { data: docsData } = await supabase
+        .from('student_documents')
+        .select('*')
+        .eq('student_id', studentId);
+      documents = docsData;
+
+      // Fetch reminders
+      const { data: remindersData } = await supabase
+        .from('reminders')
+        .select('*')
+        .eq('student_id', studentId);
+      reminders = remindersData;
     }
-
-    // Fetch documents
-    const { data: documents } = await supabase
-      .from('student_documents')
-      .select('*')
-      .eq('student_id', studentId);
-
-    // Fetch reminders
-    const { data: reminders } = await supabase
-      .from('reminders')
-      .select('*')
-      .eq('student_id', studentId);
 
     let systemPrompt = '';
     let userPrompt = '';
 
     switch (action) {
       case 'analyze':
+        if (!student) throw new Error('Student ID required for analysis');
         systemPrompt = `You are an AI counseling assistant. Analyze the student's profile, notes, and documents to provide insights and recommendations. Be specific, actionable, and empathetic.`;
         userPrompt = `Analyze this student profile:
 Name: ${student.first_name} ${student.last_name}
@@ -82,6 +93,7 @@ Provide:
         break;
 
       case 'generate_profile':
+        if (!student) throw new Error('Student ID required for profile generation');
         systemPrompt = `You are an AI assistant helping to create comprehensive student profiles. Based on available information, create a detailed and professional profile summary.`;
         userPrompt = `Create a comprehensive profile summary for:
 Name: ${student.first_name} ${student.last_name}
@@ -96,6 +108,7 @@ Generate a well-structured profile that includes:
         break;
 
       case 'suggest_tasks':
+        if (!student) throw new Error('Student ID required for task suggestions');
         systemPrompt = `You are an AI counseling assistant. Based on the student's information, suggest specific, actionable tasks for the counselor to complete.`;
         userPrompt = `Based on this student's profile:
 Name: ${student.first_name} ${student.last_name}
@@ -113,7 +126,7 @@ Format as a JSON array of objects with: title, description, priority, suggested_
 
       case 'custom':
         systemPrompt = `You are an AI counseling assistant helping with student management and counseling tasks.`;
-        userPrompt = data.prompt || 'Provide general guidance for this student.';
+        userPrompt = data.prompt || 'Provide general guidance.';
         break;
 
       default:
