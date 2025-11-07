@@ -1,4 +1,4 @@
-import { GraduationCap, LayoutDashboard, Users, Bell, FileText, LogOut } from "lucide-react";
+import { GraduationCap, LayoutDashboard, Users, Bell, FileText, LogOut, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,7 @@ interface DashboardSidebarProps {
 
 const DashboardSidebar = ({ activeTab, onTabChange, onLogout }: DashboardSidebarProps) => {
   const menuItems = [
+    { id: "search", label: "Search", icon: Search },
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
     { id: "students", label: "Students", icon: Users },
     { id: "reminders", label: "Reminders", icon: Bell },

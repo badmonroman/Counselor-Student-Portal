@@ -11,13 +11,14 @@ import AddStudentDialog from "@/components/AddStudentDialog";
 import BulkUploadStudentsDialog from "@/components/BulkUploadStudentsDialog";
 import DashboardSidebar from "@/components/DashboardSidebar";
 import StatsCard from "@/components/StatsCard";
+import SearchPanel from "@/components/SearchPanel";
 
 const Dashboard = () => {
   const navigate = useNavigate();
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
-  const [activeTab, setActiveTab] = useState("dashboard");
+  const [activeTab, setActiveTab] = useState("search");
   const [stats, setStats] = useState({
     totalStudents: 0,
     upcomingReminders: 0,
@@ -121,15 +122,21 @@ const Dashboard = () => {
       <main className="flex-1 overflow-auto">
         <div className="container mx-auto px-8 py-8">
           {/* Header */}
-          <div className="mb-8">
-            <h2 className="text-3xl font-bold mb-2">
-              {activeTab === "dashboard" && "Dashboard Overview"}
-              {activeTab === "students" && "Student Management"}
-              {activeTab === "reminders" && "Reminders"}
-              {activeTab === "documents" && "Documents"}
-            </h2>
-            <p className="text-muted-foreground">Welcome back to your portal</p>
-          </div>
+          {activeTab !== "search" && (
+            <div className="mb-8">
+              <h2 className="text-3xl font-bold mb-2">
+                {activeTab === "dashboard" && "Dashboard Overview"}
+                {activeTab === "students" && "Student Management"}
+                {activeTab === "reminders" && "Reminders"}
+                {activeTab === "documents" && "Documents"}
+              </h2>
+              <p className="text-muted-foreground">Welcome back to your portal</p>
+            </div>
+          )}
+
+          {activeTab === "search" && (
+            <SearchPanel userId={user?.id} />
+          )}
 
           {activeTab === "dashboard" && (
             <>
