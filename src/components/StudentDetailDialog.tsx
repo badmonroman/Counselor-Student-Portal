@@ -174,31 +174,31 @@ const StudentDetailDialog = ({ student, open, onOpenChange, onUpdate }: StudentD
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
-        <DialogHeader>
-          <DialogTitle>
+      <DialogContent className="max-w-5xl max-h-[90vh] overflow-hidden flex flex-col bg-gradient-card border-2 border-primary/10 shadow-2xl">
+        <DialogHeader className="border-b border-primary/10 pb-4">
+          <DialogTitle className="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">
             {formData.first_name} {formData.last_name}
           </DialogTitle>
-          <DialogDescription>View and edit student details</DialogDescription>
+          <DialogDescription className="text-base">View and edit student details</DialogDescription>
         </DialogHeader>
 
-        <Tabs defaultValue="info" className="flex-1 flex gap-4 overflow-hidden">
-          <TabsList className="flex flex-col h-fit w-40 bg-muted/50">
-            <TabsTrigger value="info" className="w-full justify-start gap-2">
-              <User className="h-4 w-4" />
-              Information
+        <Tabs defaultValue="info" className="flex-1 flex gap-6 overflow-hidden">
+          <TabsList className="flex flex-col h-fit w-48 bg-gradient-to-b from-muted/50 to-muted/30 border border-primary/10 rounded-xl p-2 gap-2">
+            <TabsTrigger value="info" className="w-full justify-start gap-3 py-3 data-[state=active]:bg-gradient-primary data-[state=active]:text-white data-[state=active]:shadow-lg rounded-lg transition-all duration-200">
+              <User className="h-5 w-5" />
+              <span className="font-medium">Information</span>
             </TabsTrigger>
-            <TabsTrigger value="documents" className="w-full justify-start gap-2">
-              <FileIcon className="h-4 w-4" />
-              Documents
+            <TabsTrigger value="documents" className="w-full justify-start gap-3 py-3 data-[state=active]:bg-gradient-primary data-[state=active]:text-white data-[state=active]:shadow-lg rounded-lg transition-all duration-200">
+              <FileIcon className="h-5 w-5" />
+              <span className="font-medium">Documents</span>
             </TabsTrigger>
-            <TabsTrigger value="notes" className="w-full justify-start gap-2">
-              <StickyNote className="h-4 w-4" />
-              Notes
+            <TabsTrigger value="notes" className="w-full justify-start gap-3 py-3 data-[state=active]:bg-gradient-primary data-[state=active]:text-white data-[state=active]:shadow-lg rounded-lg transition-all duration-200">
+              <StickyNote className="h-5 w-5" />
+              <span className="font-medium">Notes</span>
             </TabsTrigger>
-            <TabsTrigger value="ai-agent" className="w-full justify-start gap-2">
-              <Sparkles className="h-4 w-4" />
-              AI Agent
+            <TabsTrigger value="ai-agent" className="w-full justify-start gap-3 py-3 data-[state=active]:bg-gradient-primary data-[state=active]:text-white data-[state=active]:shadow-lg rounded-lg transition-all duration-200">
+              <Sparkles className="h-5 w-5" />
+              <span className="font-medium">AI Agent</span>
             </TabsTrigger>
           </TabsList>
 
@@ -284,17 +284,20 @@ const StudentDetailDialog = ({ student, open, onOpenChange, onUpdate }: StudentD
             </TabsContent>
 
             <TabsContent value="documents" className="mt-0">
-              <Card>
-                <CardHeader>
+              <Card className="border-2 border-primary/10 shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-muted/30 to-muted/10">
                   <CardTitle className="flex items-center justify-between">
-                    <span className="flex items-center gap-2">
-                      <FileText className="h-5 w-5" />
-                      Documents
+                    <span className="flex items-center gap-3 text-xl">
+                      <div className="h-10 w-10 rounded-xl bg-gradient-primary flex items-center justify-center">
+                        <FileText className="h-5 w-5 text-white" />
+                      </div>
+                      <span className="font-bold">Documents</span>
                     </span>
                     <Button
                       size="sm"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={uploading}
+                      className="shadow-md hover:shadow-lg transition-all"
                     >
                       <Upload className="h-4 w-4 mr-2" />
                       {uploading ? "Uploading..." : "Upload"}
@@ -346,11 +349,13 @@ const StudentDetailDialog = ({ student, open, onOpenChange, onUpdate }: StudentD
             </TabsContent>
 
             <TabsContent value="notes" className="mt-0">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <StickyNote className="h-5 w-5" />
-                    Notes
+              <Card className="border-2 border-primary/10 shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-muted/30 to-muted/10">
+                  <CardTitle className="flex items-center gap-3 text-xl">
+                    <div className="h-10 w-10 rounded-xl bg-gradient-primary flex items-center justify-center">
+                      <StickyNote className="h-5 w-5 text-white" />
+                    </div>
+                    <span className="font-bold">Notes</span>
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -377,13 +382,15 @@ const StudentDetailDialog = ({ student, open, onOpenChange, onUpdate }: StudentD
             </TabsContent>
 
             <TabsContent value="ai-agent" className="mt-0">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5" />
-                    AI Counseling Assistant
+              <Card className="border-2 border-primary/10 shadow-lg">
+                <CardHeader className="bg-gradient-to-r from-purple-50 to-indigo-50 dark:from-purple-950/20 dark:to-indigo-950/20">
+                  <CardTitle className="flex items-center gap-3 text-xl">
+                    <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg">
+                      <Sparkles className="h-5 w-5 text-white" />
+                    </div>
+                    <span className="font-bold">AI Counseling Assistant</span>
                   </CardTitle>
-                  <DialogDescription>
+                  <DialogDescription className="text-base mt-2">
                     Analyze student profile, generate insights, and get recommendations
                   </DialogDescription>
                 </CardHeader>

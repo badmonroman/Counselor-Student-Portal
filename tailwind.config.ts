@@ -64,7 +64,11 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       backgroundImage: {
-        'gradient-vibrant': 'linear-gradient(135deg, hsl(350 100% 88%) 0%, hsl(267 84% 81%) 50%, hsl(201 100% 82%) 100%)',
+        'gradient-vibrant': 'linear-gradient(135deg, hsl(220 70% 97%) 0%, hsl(240 100% 98%) 50%, hsl(260 100% 98%) 100%)',
+        'gradient-primary': 'linear-gradient(135deg, hsl(242 57% 56%) 0%, hsl(250 95% 76%) 100%)',
+        'gradient-secondary': 'linear-gradient(135deg, hsl(330 81% 60%) 0%, hsl(242 57% 56%) 100%)',
+        'gradient-accent': 'linear-gradient(135deg, hsl(171 77% 64%) 0%, hsl(242 57% 56%) 100%)',
+        'gradient-card': 'linear-gradient(135deg, hsl(0 0% 100%) 0%, hsl(240 100% 99%) 100%)',
       },
       keyframes: {
         "accordion-down": {
