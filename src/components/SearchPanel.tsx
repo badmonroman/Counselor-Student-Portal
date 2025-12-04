@@ -95,44 +95,44 @@ const SearchPanel = ({ userId }: SearchPanelProps) => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 animate-fade-in">
       {/* Search Header */}
-      <div className="text-center mb-8">
-        <h2 className="text-4xl font-bold mb-3 bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+      <div className="text-center mb-10">
+        <h2 className="text-5xl font-bold mb-4 bg-gradient-primary bg-clip-text text-transparent">
           Search & Discover
         </h2>
-        <p className="text-muted-foreground text-lg">
+        <p className="text-muted-foreground text-xl">
           Search your dashboard or explore school, college, career guidance
         </p>
       </div>
 
       {/* Search Bar */}
-      <div className="flex gap-3 max-w-3xl mx-auto">
+      <div className="flex gap-4 max-w-4xl mx-auto animate-slide-up">
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-6 w-6 text-muted-foreground" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleSearch(searchQuery)}
             placeholder="Search students, reminders, or ask about college, careers..."
-            className="pl-10 h-12 text-lg"
+            className="pl-12 h-14 text-lg rounded-xl shadow-lg border-2 focus:border-primary transition-all"
             disabled={loading}
           />
         </div>
-        <Button 
-          onClick={() => handleSearch(searchQuery)} 
+        <Button
+          onClick={() => handleSearch(searchQuery)}
           disabled={loading || !searchQuery.trim()}
           size="lg"
-          className="px-8"
+          className="px-10 h-14 rounded-xl shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105"
         >
-          {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
+          {loading ? <Loader2 className="h-6 w-6 animate-spin" /> : <Search className="h-6 w-6" />}
         </Button>
       </div>
 
       {/* Quick Search Options */}
-      <div className="max-w-3xl mx-auto">
-        <p className="text-sm font-medium mb-3 text-muted-foreground">Quick searches:</p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="max-w-4xl mx-auto">
+        <p className="text-sm font-semibold mb-4 text-muted-foreground tracking-wide uppercase">Quick searches</p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {quickSearchOptions.map((option) => {
             const Icon = option.icon;
             return (
@@ -141,10 +141,10 @@ const SearchPanel = ({ userId }: SearchPanelProps) => {
                 variant="outline"
                 onClick={() => handleSearch(option.query)}
                 disabled={loading}
-                className="h-auto py-4 flex-col gap-2"
+                className="h-auto py-6 flex-col gap-3 rounded-xl shadow-md hover:shadow-xl transition-all duration-200 hover:scale-105 hover:bg-gradient-primary hover:text-white border-2"
               >
-                <Icon className="h-5 w-5" />
-                <span className="text-xs">{option.label}</span>
+                <Icon className="h-7 w-7" />
+                <span className="text-sm font-medium">{option.label}</span>
               </Button>
             );
           })}
@@ -158,15 +158,17 @@ const SearchPanel = ({ userId }: SearchPanelProps) => {
           {results.dashboard && (
             <>
               {results.dashboard.students.length > 0 && (
-                <Card className="p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <User className="h-5 w-5 text-primary" />
-                    <h3 className="font-semibold text-lg">Students Found ({results.dashboard.students.length})</h3>
+                <Card className="p-6 shadow-xl rounded-2xl bg-gradient-card border-2 border-primary/10 animate-scale-in">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="h-10 w-10 rounded-xl bg-gradient-primary flex items-center justify-center">
+                      <User className="h-5 w-5 text-white" />
+                    </div>
+                    <h3 className="font-bold text-xl">Students Found ({results.dashboard.students.length})</h3>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     {results.dashboard.students.map((student: any) => (
-                      <div key={student.id} className="p-3 bg-muted/50 rounded-lg">
-                        <p className="font-medium">{student.first_name} {student.last_name}</p>
+                      <div key={student.id} className="p-4 bg-muted/50 rounded-xl hover:bg-muted transition-colors">
+                        <p className="font-semibold text-lg">{student.first_name} {student.last_name}</p>
                         <p className="text-sm text-muted-foreground">{student.email} • Grade {student.grade}</p>
                       </div>
                     ))}
@@ -175,15 +177,17 @@ const SearchPanel = ({ userId }: SearchPanelProps) => {
               )}
 
               {results.dashboard.reminders.length > 0 && (
-                <Card className="p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <Bell className="h-5 w-5 text-primary" />
-                    <h3 className="font-semibold text-lg">Reminders Found ({results.dashboard.reminders.length})</h3>
+                <Card className="p-6 shadow-xl rounded-2xl bg-gradient-card border-2 border-primary/10 animate-scale-in">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="h-10 w-10 rounded-xl bg-gradient-primary flex items-center justify-center">
+                      <Bell className="h-5 w-5 text-white" />
+                    </div>
+                    <h3 className="font-bold text-xl">Reminders Found ({results.dashboard.reminders.length})</h3>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     {results.dashboard.reminders.map((reminder: any) => (
-                      <div key={reminder.id} className="p-3 bg-muted/50 rounded-lg">
-                        <p className="font-medium">{reminder.title}</p>
+                      <div key={reminder.id} className="p-4 bg-muted/50 rounded-xl hover:bg-muted transition-colors">
+                        <p className="font-semibold text-lg">{reminder.title}</p>
                         <p className="text-sm text-muted-foreground">{reminder.description}</p>
                       </div>
                     ))}
@@ -192,15 +196,17 @@ const SearchPanel = ({ userId }: SearchPanelProps) => {
               )}
 
               {results.dashboard.documents.length > 0 && (
-                <Card className="p-6">
-                  <div className="flex items-center gap-2 mb-4">
-                    <FileText className="h-5 w-5 text-primary" />
-                    <h3 className="font-semibold text-lg">Documents Found ({results.dashboard.documents.length})</h3>
+                <Card className="p-6 shadow-xl rounded-2xl bg-gradient-card border-2 border-primary/10 animate-scale-in">
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="h-10 w-10 rounded-xl bg-gradient-primary flex items-center justify-center">
+                      <FileText className="h-5 w-5 text-white" />
+                    </div>
+                    <h3 className="font-bold text-xl">Documents Found ({results.dashboard.documents.length})</h3>
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-3">
                     {results.dashboard.documents.map((doc: any) => (
-                      <div key={doc.id} className="p-3 bg-muted/50 rounded-lg">
-                        <p className="font-medium">{doc.file_name}</p>
+                      <div key={doc.id} className="p-4 bg-muted/50 rounded-xl hover:bg-muted transition-colors">
+                        <p className="font-semibold text-lg">{doc.file_name}</p>
                         {doc.students && (
                           <p className="text-sm text-muted-foreground">
                             Student: {doc.students.first_name} {doc.students.last_name}
@@ -216,12 +222,14 @@ const SearchPanel = ({ userId }: SearchPanelProps) => {
 
           {/* AI Insights */}
           {results.aiInsights && (
-            <Card className="p-6 bg-gradient-to-br from-purple-50 to-indigo-50 dark:from-purple-950/20 dark:to-indigo-950/20 border-purple-200">
-              <div className="flex items-center gap-2 mb-4">
-                <BookOpen className="h-5 w-5 text-purple-600" />
-                <h3 className="font-semibold text-lg text-purple-900 dark:text-purple-100">AI Insights & Guidance</h3>
+            <Card className="p-8 bg-gradient-to-br from-purple-50 via-blue-50 to-indigo-50 dark:from-purple-950/20 dark:to-indigo-950/20 border-2 border-purple-200 shadow-xl rounded-2xl animate-scale-in">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="h-12 w-12 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center shadow-lg">
+                  <BookOpen className="h-6 w-6 text-white" />
+                </div>
+                <h3 className="font-bold text-2xl text-purple-900 dark:text-purple-100">AI Insights & Guidance</h3>
               </div>
-              <div className="prose prose-sm max-w-none dark:prose-invert">
+              <div className="prose prose-sm max-w-none dark:prose-invert bg-white/60 dark:bg-black/20 p-6 rounded-xl">
                 <pre className="whitespace-pre-wrap text-sm font-sans">{results.aiInsights}</pre>
               </div>
             </Card>
@@ -231,10 +239,12 @@ const SearchPanel = ({ userId }: SearchPanelProps) => {
 
       {/* Empty State */}
       {!results && !loading && (
-        <div className="text-center py-12 max-w-2xl mx-auto">
-          <Search className="h-16 w-16 mx-auto mb-4 text-muted-foreground/50" />
-          <p className="text-lg text-muted-foreground mb-2">Start searching to discover insights</p>
-          <p className="text-sm text-muted-foreground">
+        <div className="text-center py-20 max-w-2xl mx-auto animate-fade-in">
+          <div className="h-24 w-24 mx-auto mb-6 rounded-2xl bg-gradient-primary flex items-center justify-center">
+            <Search className="h-12 w-12 text-white" />
+          </div>
+          <h3 className="text-2xl font-bold mb-3 bg-gradient-primary bg-clip-text text-transparent">Start searching to discover insights</h3>
+          <p className="text-lg text-muted-foreground">
             Search your dashboard data or ask questions about school, grades, college applications, and career guidance
           </p>
         </div>

@@ -112,8 +112,8 @@ const Dashboard = () => {
 
   return (
     <div className="min-h-screen flex bg-gradient-vibrant">
-      <DashboardSidebar 
-        activeTab={activeTab} 
+      <DashboardSidebar
+        activeTab={activeTab}
         onTabChange={setActiveTab}
         onLogout={handleLogout}
       />
@@ -123,14 +123,14 @@ const Dashboard = () => {
         <div className="container mx-auto px-8 py-8">
           {/* Header */}
           {activeTab !== "search" && (
-            <div className="mb-8">
-              <h2 className="text-3xl font-bold mb-2">
+            <div className="mb-10 animate-fade-in">
+              <h2 className="text-4xl font-bold mb-2 bg-gradient-primary bg-clip-text text-transparent">
                 {activeTab === "dashboard" && "Dashboard Overview"}
                 {activeTab === "students" && "Student Management"}
                 {activeTab === "reminders" && "Reminders"}
                 {activeTab === "documents" && "Documents"}
               </h2>
-              <p className="text-muted-foreground">Welcome back to your portal</p>
+              <p className="text-muted-foreground text-lg">Welcome back to your educator portal</p>
             </div>
           )}
 
@@ -173,13 +173,13 @@ const Dashboard = () => {
               </div>
 
               {/* Action Buttons */}
-              <div className="mb-8 flex gap-3">
-                <Button onClick={() => setShowAddStudent(true)} size="lg" className="shadow-lg">
-                  <Plus className="h-4 w-4 mr-2" />
+              <div className="mb-8 flex gap-4 animate-slide-up">
+                <Button onClick={() => setShowAddStudent(true)} size="lg" className="shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105">
+                  <Plus className="h-5 w-5 mr-2" />
                   Add New Student
                 </Button>
-                <Button onClick={() => setShowBulkUpload(true)} size="lg" variant="outline" className="shadow-lg bg-white">
-                  <Upload className="h-4 w-4 mr-2" />
+                <Button onClick={() => setShowBulkUpload(true)} size="lg" variant="outline" className="shadow-lg bg-white hover:bg-gradient-primary hover:text-white border-2 transition-all duration-200 hover:scale-105">
+                  <Upload className="h-5 w-5 mr-2" />
                   Bulk Upload CSV
                 </Button>
               </div>
@@ -194,13 +194,13 @@ const Dashboard = () => {
 
           {activeTab === "students" && (
             <>
-              <div className="mb-6 flex gap-3">
-                <Button onClick={() => setShowAddStudent(true)} size="lg" className="shadow-lg">
-                  <Plus className="h-4 w-4 mr-2" />
+              <div className="mb-6 flex gap-4 animate-slide-up">
+                <Button onClick={() => setShowAddStudent(true)} size="lg" className="shadow-lg hover:shadow-xl transition-all duration-200 hover:scale-105">
+                  <Plus className="h-5 w-5 mr-2" />
                   Add New Student
                 </Button>
-                <Button onClick={() => setShowBulkUpload(true)} size="lg" variant="outline" className="shadow-lg bg-white">
-                  <Upload className="h-4 w-4 mr-2" />
+                <Button onClick={() => setShowBulkUpload(true)} size="lg" variant="outline" className="shadow-lg bg-white hover:bg-gradient-primary hover:text-white border-2 transition-all duration-200 hover:scale-105">
+                  <Upload className="h-5 w-5 mr-2" />
                   Bulk Upload CSV
                 </Button>
               </div>
@@ -213,11 +213,13 @@ const Dashboard = () => {
           )}
 
           {activeTab === "documents" && (
-            <div className="bg-white rounded-xl shadow-lg p-8">
-              <div className="text-center text-muted-foreground">
-                <FileText className="h-16 w-16 mx-auto mb-4 text-primary" />
-                <p className="text-lg font-medium mb-2">Documents are managed per student</p>
-                <p className="text-sm">Click on any student to view and manage their documents</p>
+            <div className="bg-gradient-card rounded-2xl shadow-xl p-12 border-2 border-primary/10 animate-scale-in">
+              <div className="text-center">
+                <div className="h-20 w-20 mx-auto mb-6 rounded-2xl bg-gradient-primary flex items-center justify-center">
+                  <FileText className="h-10 w-10 text-white" />
+                </div>
+                <h3 className="text-2xl font-bold mb-3 bg-gradient-primary bg-clip-text text-transparent">Documents are managed per student</h3>
+                <p className="text-muted-foreground text-lg">Click on any student to view and manage their documents</p>
               </div>
             </div>
           )}
